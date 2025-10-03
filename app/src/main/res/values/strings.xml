@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Campeones</string>
+    <string name="annie_content_description">null</string>
+    <string name="diana_content_description">null\n</string>
+    <string name="fiiz_content_description">null</string>
+    <string name="irelia_content_description">null</string>
+    <string name="leona_content_description">null</string>
+    <string name="mordekaiser_content_description">null</string>
+    <string name="neeko_content_description">null</string>
+    <string name="senna_content_description">null</string>
+    <string name="taric_content_description">null</string>
+    <string name="teemo_content_description">null</string>
+    <string name="vi_content_description">null</string>
+    <string name="ziggs_content_description">null</string>
+
+</resources>
