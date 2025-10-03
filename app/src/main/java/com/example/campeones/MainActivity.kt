@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,25 +51,26 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     val campeones = listOf(
-        R.drawable.annie to "Annie",
-        R.drawable.diana to "Diana",
-        R.drawable.fizz to "Fizz",
-        R.drawable.irelia to "Irelia",
-        R.drawable.leona to "Leona",
-        R.drawable.mordekaiser to "Mordekaiser",
-        R.drawable.neeko to "Neeko",
-        R.drawable.senna to "Senna",
-        R.drawable.taric to "Taric",
-        R.drawable.teemo to "Teemo",
-        R.drawable.vi to "Vi",
-        R.drawable.ziggs to "Ziggs v "
+        Triple(R.drawable.annie, "Annie", "La hija de la oscuridad"),
+        Triple(R.drawable.diana, "Diana", "El desdén de la Luna"),
+        Triple(R.drawable.fizz, "Fizz", "El gamberro de las mareas"),
+        Triple(R.drawable.irelia, "Irelia", "La Cuchilla Danzante"),
+        Triple(R.drawable.leona, "Leona", "El Radiante Amanecer"),
+        Triple(R.drawable.mordekaiser, "Mordekaiser", "El Renacido de Hierro"),
+        Triple(R.drawable.neeko, "Neeko", "La Camaleón Curiosa"),
+        Triple(R.drawable.senna, "Senna", "La Redentora y Centinela de Luz"),
+        Triple(R.drawable.taric, "Taric", "El Escudo de Valoran"),
+        Triple(R.drawable.teemo, "Teemo", "El Explorador Veloz"),
+        Triple(R.drawable.vi, "Vi", "La Vigilante de Piltóver"),
+        Triple(R.drawable.ziggs, "Ziggs", "Decano de Demoliciones")
     )
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = 15.dp)
+            .padding(vertical = 15.dp)
     ) {
-        items(campeones) { (imagen, nombre) ->
+        items(campeones) { (imagen, nombre, descripcion) ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -75,18 +78,31 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Image(
-                    modifier = Modifier
-                        .padding(horizontal = 15.dp)
-                        .size(55.dp)
-                        .clip(CircleShape),
                     painter = painterResource(id = imagen),
-                    contentDescription = nombre
+                    contentDescription = nombre,
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .size(55.dp)
+                        .clip(CircleShape)
                 )
-                Text(
-                    modifier = Modifier.height(29.dp),
-                    text = nombre
-                )
+
+                Column {
+                    Text(
+                        text = nombre,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = descripcion,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
+            androidx.compose.material3.Divider(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                thickness = 1.dp
+            )
         }
     }
 }
